@@ -31,6 +31,7 @@ for (var j = 0; j < 5; j++) {
 // Debug print of mouse position
 var mouseXY = [mouse_x, mouse_y];
 
+draw_set_halign(fa_left);
 draw_set_color(c_white);
 draw_text(100, 50, "Mouse: (" + string(mouseXY[0]) + "," + string(mouseXY[1]) + ")");
 
