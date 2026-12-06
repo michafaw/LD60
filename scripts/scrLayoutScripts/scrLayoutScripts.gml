@@ -60,3 +60,36 @@ function scrCellPositionXYForXY(screenXY) {
 	
 	return [cellX, cellY];
 }
+
+// Create script that takes in a script pointer (name) and iterates over all cells calling it on the cell -- Micha TODO
+/*
+for (var j = 0; j < 5; j++) {
+	for (var i = 0; i <= j; i++) {
+		var pos = scrXYForCellPositionXY([i,j]);
+		draw_set_color(c_gray);
+		
+		draw_rectangle(pos[0]-spacingX, pos[1]-spacingY, pos[0]+spacingX, pos[1]+spacingY, true);
+		
+		// Cell position label
+		var cellPosOffset = [-spacingX+15, -spacingY+10]
+		draw_rectangle(pos[0]-15 + cellPosOffset[0], pos[1]-10 + cellPosOffset[1], pos[0]+15 + cellPosOffset[0], pos[1]+10 + cellPosOffset[1], false);
+		draw_set_color(c_aqua);
+		draw_text(pos[0] + cellPosOffset[0], pos[1]+ cellPosOffset[1], string(i) + "," + string(j));
+	}
+}
+*/
+
+function createTypewriteKeyAtCellXY(cellXY) {
+	live_auto_call;	
+	
+	var pos = scrXYForCellPositionXY(cellXY);
+	instance_create_layer(pos[0], pos[1], "TypewriterKeys", )
+		
+	draw_rectangle(pos[0]-spacingX, pos[1]-spacingY, pos[0]+spacingX, pos[1]+spacingY, true);
+		
+	// Cell position label
+	var cellPosOffset = [-spacingX+15, -spacingY+10]
+	draw_rectangle(pos[0]-15 + cellPosOffset[0], pos[1]-10 + cellPosOffset[1], pos[0]+15 + cellPosOffset[0], pos[1]+10 + cellPosOffset[1], false);
+	draw_set_color(c_aqua);
+	draw_text(pos[0] + cellPosOffset[0], pos[1]+ cellPosOffset[1], string(i) + "," + string(j));
+}

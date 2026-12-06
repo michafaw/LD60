@@ -16,6 +16,13 @@ if (keyboard_check_pressed(vk_right)) {
 	global.currentDelta /= 2.0;
 }
 
+// Debug overlay keys (1 for cells, 2 for mouse)
+if (keyboard_check_pressed(ord("1"))) {
+	show_debug_cell_info = !show_debug_cell_info;
+}
+if (keyboard_check_pressed(ord("2"))) {
+	show_debug_mouse_info = !show_debug_mouse_info;
+}
 
 // Get the mouse XY, get the cell, set it selected if not OOB
 //scrCellForCellPositionXY
