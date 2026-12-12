@@ -14,8 +14,11 @@ if (travelTimeSoFar > travelTimeMax) {
 if (reachedDestination) {
 	isInitialJump = false;
 	prevXY = destXY;
-	destXY = scrMonkeyNextDestXY(destXY);
 	
+	destCellXY = scrMonkeyNextDestCellXY(destCellXY);
+	destXY = scrXYForCellPositionXY(destCellXY);
+	
+	//destXY = scrMonkeyNextDestXY(destXY);
 }
 
 lerpPercent = travelTimeSoFar/travelTimeMax;

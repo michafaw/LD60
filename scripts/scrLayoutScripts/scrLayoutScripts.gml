@@ -85,7 +85,7 @@ function createTypewriteKeyAtCellXY(cellXY) {
 	
 	var pos = scrXYForCellPositionXY(cellXY);
 	var newKey = instance_create_layer(pos[0], pos[1], "TypewriterKeys", objTypewriterKey);
+	newKey.cellXY = cellXY;
 	
 	newKey.letter = choose("T", "W", "A", "S", "B", "R", "I", "L", "L", "I", "G");
-	newKey.cellXY = cellXY;
 }

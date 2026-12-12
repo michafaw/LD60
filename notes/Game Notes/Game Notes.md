@@ -4,17 +4,20 @@ Immediate TODO
 --------------
 o Turn debug info on/off via key
 o Swap keys via swiping or two clicks
+o Monkey next position is based on actual cell positions and not hard coded pixel positions
 - Monkeys register a key when they hit it
+- Show monkey text over each monkey for now, clear on repeat
 
 
 
 Current Micha TODO List
 -----------------------
-- (Partially done) Create function to create a key instance for a cellXY
+o Create function to create a key instance for a cellXY
 - (Partially done) Create a function to look through all cellXYs (and create each key instance)
 o Create different letters on each key
 - Keep a buffer of each monkey's word progression
 - Create a visualizer for monkeys going through a sentence/word, like a karaoke bouncing ball (as a monkey)
+- Animate keys changing position
 	
 - Allow player to swap keys via match-3 swiping
 	o Two clicks

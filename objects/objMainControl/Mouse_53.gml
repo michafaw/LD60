@@ -7,7 +7,7 @@ var selectCellXY = scrCellPositionXYForXY(selectXY);
 
 debug_text = "left mouse CellXY: " + string(selectCellXY[0]) + "," + string(selectCellXY[1]);
 
-if (selectCellXY != [-1,-1]) {
+if (selectCellXY[0] != -1 && selectCellXY[1] != -1) {
 	
 	var cell = scrCellForCellPositionXY(selectCellXY);
 	
@@ -16,7 +16,7 @@ if (selectCellXY != [-1,-1]) {
 		// This is the first selection, assign the selected cell
 		selectedCell = cell;
 		// Mark the selected cell as selected so it can draw an outline around itself
-		selectedCell.isSelected = true;
+		cell.isSelected = true;
 	} else if (cell == selectedCell) {
 		// This is the same cell, deselect it
 		selectedCell = noone;
@@ -39,6 +39,4 @@ if (selectCellXY != [-1,-1]) {
 		selectedCell.isSelected = false;
 		selectedCell = noone;
 	}
-	
-		
 }

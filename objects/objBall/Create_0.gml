@@ -10,6 +10,7 @@ moveMultiplier = 1.0;
 // Set on init
 prevXY = [400, 256];
 destXY = [464, 320];
+destCellXY = [-1,-1];
 
 travelTimeSoFar = 0.0;
 

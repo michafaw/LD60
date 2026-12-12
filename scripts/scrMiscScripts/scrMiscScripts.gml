@@ -32,6 +32,23 @@ function scrMonkeyNextDestXY(currXY){
 	return [currXY[0] + directionSign*64, currXY[1] + 64];
 }
 
+function scrMonkeyNextDestCellXY(currCellXY){
+	live_auto_call;
+	
+	
+	if (currCellXY[1] +1 >= global.numRows) {
+		// Temp DEBUG bail out back to top key
+		return [0, 0];
+	}
+	
+	// Make choice to go left or right -- Micha TODO
+	var goRight = random(1.0) >= global.monkeyMoveRightProb;
+	var directionSign = goRight ? 1 : 0;
+	return [currCellXY[0] + directionSign, currCellXY[1] + 1];
+}
+
+
+
 function Vec2Add(vecA, vecB) {
 	live_auto_call;
 	return [vecA[0] + vecB[0], vecA[1] + vecB[1]];
