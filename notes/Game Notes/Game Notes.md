@@ -3,20 +3,22 @@
 Immediate TODO
 --------------
 o Turn debug info on/off via key
+o Swap keys via swiping or two clicks
 - Monkeys register a key when they hit it
-- Swap keys via swiping or two clicks
 
 
 
 Current Micha TODO List
 -----------------------
-- Create function to create a key instance for a cellXY
-- Create a function to look through all cellXYs (and create each key instance)
-- Create different letters on each key
+- (Partially done) Create function to create a key instance for a cellXY
+- (Partially done) Create a function to look through all cellXYs (and create each key instance)
+o Create different letters on each key
 - Keep a buffer of each monkey's word progression
 - Create a visualizer for monkeys going through a sentence/word, like a karaoke bouncing ball (as a monkey)
 	
 - Allow player to swap keys via match-3 swiping
+	o Two clicks
+	- Swipe
 - Allow lookup of what cell is )or should be) in each position, possibly with how close it is to being there (lerp percent if moving)
 	- This could be used as a way to have monkeys fall through if there is no key there
 

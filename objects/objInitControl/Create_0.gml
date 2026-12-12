@@ -1,3 +1,3 @@
-live_auto_call;
+//live_auto_call;
 
 room_goto(roomTitle);

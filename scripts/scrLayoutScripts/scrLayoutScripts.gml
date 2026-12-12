@@ -17,17 +17,6 @@ function scrXYForCellPositionXY(cellXY){
 	return pos;
 }
 
-function scrCellForCellPositionXY(cellXY) {
-	live_auto_call;
-
-	// Quick hack using collision masks
-	var posXY = scrXYForCellPositionXY(cellXY);
-	
-	var instance = collision_point(posXY[0], posXY[1], objTypewriterKey, false, false);
-	
-	return instance;	
-}
-
 
 // Returns [-1, -1] if the position is out of bounds
 function scrCellPositionXYForXY(screenXY) {
@@ -61,6 +50,18 @@ function scrCellPositionXYForXY(screenXY) {
 	return [cellX, cellY];
 }
 
+
+function scrCellForCellPositionXY(cellXY) {
+	live_auto_call;
+
+	// Quick hack using collision masks
+	var posXY = scrXYForCellPositionXY(cellXY);
+	
+	var instance = collision_point(posXY[0], posXY[1], objTypewriterKey, false, false);
+	
+	return instance;	
+}
+
 // Create script that takes in a script pointer (name) and iterates over all cells calling it on the cell -- Micha TODO
 /*
 for (var j = 0; j < 5; j++) {
@@ -83,13 +84,8 @@ function createTypewriteKeyAtCellXY(cellXY) {
 	live_auto_call;	
 	
 	var pos = scrXYForCellPositionXY(cellXY);
-	instance_create_layer(pos[0], pos[1], "TypewriterKeys", )
-		
-	draw_rectangle(pos[0]-spacingX, pos[1]-spacingY, pos[0]+spacingX, pos[1]+spacingY, true);
-		
-	// Cell position label
-	var cellPosOffset = [-spacingX+15, -spacingY+10]
-	draw_rectangle(pos[0]-15 + cellPosOffset[0], pos[1]-10 + cellPosOffset[1], pos[0]+15 + cellPosOffset[0], pos[1]+10 + cellPosOffset[1], false);
-	draw_set_color(c_aqua);
-	draw_text(pos[0] + cellPosOffset[0], pos[1]+ cellPosOffset[1], string(i) + "," + string(j));
+	var newKey = instance_create_layer(pos[0], pos[1], "TypewriterKeys", objTypewriterKey);
+	
+	newKey.letter = choose("T", "W", "A", "S", "B", "R", "I", "L", "L", "I", "G");
+	newKey.cellXY = cellXY;
 }

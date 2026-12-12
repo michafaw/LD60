@@ -1,4 +1,4 @@
-live_auto_call;
+//live_auto_call;
 
 
 if (keyboard_check_pressed(vk_escape) || mouse_check_button_pressed(mb_right)) {
@@ -14,6 +14,8 @@ if (keyboard_check_pressed(vk_right)) {
 	global.currentDelta *= 2.0;
 } else if (keyboard_check_pressed(vk_left)) {
 	global.currentDelta /= 2.0;
+} else if (keyboard_check_pressed(vk_up)) {
+	global.currentDelta = global.baseDelta;
 }
 
 // Debug overlay keys (1 for cells, 2 for mouse)
@@ -23,6 +25,6 @@ if (keyboard_check_pressed(ord("1"))) {
 if (keyboard_check_pressed(ord("2"))) {
 	show_debug_mouse_info = !show_debug_mouse_info;
 }
-
-// Get the mouse XY, get the cell, set it selected if not OOB
-//scrCellForCellPositionXY
+if (keyboard_check_pressed(ord("3"))) {
+	show_debug_debug_text = !show_debug_debug_text;
+}

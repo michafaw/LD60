@@ -1,4 +1,4 @@
-live_auto_call;
+//live_auto_call;
 
 randomise();
 global.randomSeed = random_get_seed();
@@ -25,5 +25,8 @@ selectedCell = noone;
 
 
 
-show_debug_cell_info = false;
-show_debug_mouse_info = false;
+show_debug_cell_info = true;
+show_debug_mouse_info = true;
+show_debug_debug_text = true;
+
+debug_text = "";

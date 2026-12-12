@@ -1,4 +1,4 @@
-live_auto_call;
+//live_auto_call;
 
 
 var shouldSpawnMonkey = false;
@@ -9,7 +9,9 @@ currSpawnCooldown -= global.currentDelta;
 
 if (currSpawnCooldown < 0) {
 	currSpawnCooldown = baseSpawnCooldown;
-	shouldSpawnMonkey = true;
+	if (numMonkeys < monkeyPool) {
+		shouldSpawnMonkey = true;
+	}
 }
 
 if (shouldSpawnMonkey) {
@@ -20,4 +22,6 @@ if (shouldSpawnMonkey) {
 	var newMonkey = instance_create_layer(x + monkeyOffset, y, monkeyInitialLayerName, objBall);
 	newMonkey.prevXY = [newMonkey.x, newMonkey.y];
 	newMonkey.destXY = global.topKeyPositionXY;
+	
+	numMonkeys++;
 }

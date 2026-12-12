@@ -1,4 +1,4 @@
-live_auto_call;
+//live_auto_call;
 
 
 
@@ -31,11 +31,14 @@ if (show_debug_cell_info) {
 // Debug print of mouse position
 if (show_debug_mouse_info) {
 	var mouseXY = [mouse_x, mouse_y];
+	
+	var baseX = 100;
+	var baseY = 15;
 
 	draw_set_halign(fa_left);
 	draw_set_valign(fa_middle);
 	draw_set_color(c_white);
-	draw_text(100, 50, "Mouse: (" + string(mouseXY[0]) + "," + string(mouseXY[1]) + ")");
+	draw_text(baseX, baseY, "Mouse: (" + string(mouseXY[0]) + "," + string(mouseXY[1]) + ")");
 
 	var cellXY = scrCellPositionXYForXY(mouseXY);
 	var cellString = "";
@@ -44,5 +47,31 @@ if (show_debug_mouse_info) {
 	} else {
 		cellString = "Cell: (" + string(cellXY[0]) + "," + string(cellXY[1]) + ")"
 	}
-	draw_text(100, 70, cellString);
+	draw_text(baseX, baseY+20, cellString);
+	
+	var selectedCellString = "Selected Cell: ";
+	if (selectedCell == noone) {
+		selectedCellString += "none";
+	} else {
+		selectedCellString += string(selectedCell.id);	
+	}
+	draw_text(baseX, baseY+40, selectedCellString);
+	
+	// Monkey Count
+	draw_text(baseX, baseY+60, "Monkeys: " + string(objMonkeyMaker.numMonkeys));
+	
+	// Simulation Speed
+	draw_text(baseX, baseY+80, "Speed: " + string(global.currentDelta));
+}
+
+
+// Debug print of debug_text
+if (show_debug_debug_text) {
+	var baseX = 700;
+	var baseY = 15;
+
+	draw_set_halign(fa_right);
+	draw_set_valign(fa_middle);
+	draw_set_color(c_white);
+	draw_text(baseX, baseY, "Debug:\n" + debug_text);
 }
