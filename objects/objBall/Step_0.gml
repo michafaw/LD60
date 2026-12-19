@@ -20,11 +20,19 @@ if (reachedDestination) {
 	}
 	
 	currCell = scrCellForCellPositionXY(destCellXY);
-	letterBuffer = letterBuffer + currCell.letter;
+	if (currCell != noone) {
+		letterBuffer = letterBuffer + currCell.letter;
+		// Make the key bounce/trigger/etc. here -- Micha TODO
+	} else {
+		// Throw a warning
+		// Reset the monkey?
+		show_debug_message("WARNING: Monkey unable to find cell at destination when finished travelling!");
+	}
 	
 	prevXY = destXY;
 	prevCellXY = destCellXY;
 	
+	// Future enhancement, lock the lerp destination to the cell instance so the arc is pulled along with a swap
 	destCellXY = scrMonkeyNextDestCellXY(destCellXY);
 	destXY = scrXYForCellPositionXY(destCellXY);
 	
@@ -33,12 +41,6 @@ if (reachedDestination) {
 
 lerpPercent = travelTimeSoFar/travelTimeMax;
 positionXY = scrMonkeyJumpLerpXY(prevXY, destXY, lerpPercent);
-
-
-// Handle rotation?
-
-
-// Handle reaching the destination and choosing a new location -- Micha TODO
 
 
 x = positionXY[0];

@@ -54,12 +54,20 @@ function scrCellPositionXYForXY(screenXY) {
 function scrCellForCellPositionXY(cellXY) {
 	live_auto_call;
 
+	/*
 	// Quick hack using collision masks
 	var posXY = scrXYForCellPositionXY(cellXY);
-	
 	var instance = collision_point(posXY[0], posXY[1], objTypewriterKey, false, false);
+	return instance;
+	*/
 	
-	return instance;	
+	// Look through all cells to get the one with this CellXY
+	with(objTypewriterKey) {
+		if (self.cellXY[0] == cellXY[0] && self.cellXY[1] == cellXY[1]) {
+			return self;
+		}
+	}
+	return noone;
 }
 
 // Create script that takes in a script pointer (name) and iterates over all cells calling it on the cell -- Micha TODO
@@ -89,4 +97,38 @@ function createTypewriteKeyAtCellXY(cellXY) {
 	
 	//newKey.letter = choose("T", "W", "A", "S", "B", "R", "I", "L", "L", "I", "G");//
 	newKey.letter = choose("T", "O", "B", "E", "O", "R", "N", "O", "T");
+}
+
+function scrSwapTypewriterKeyInstances(key1, key2) {
+	live_auto_call;
+	
+	// Swap each cell's internal cellXY
+	var tempXY = [key2.x, key2.y];
+	var tempCellXY = key2.cellXY;
+		
+	// Cell locations
+	key2.cellXY = key1.cellXY;
+	key1.cellXY = tempCellXY;
+		
+	// On screen locations
+	/*
+	// Instant swap version
+	key2.x = key1.x;
+	key2.y = key1.y;
+	key1.x = tempXY[0];
+	key1.y = tempXY[1];
+	*/
+	
+	var key1XY = [key1.x, key1.y];
+	var key2XY = [key2.x, key2.y];
+	
+	key1.isMoving = true;
+	key1.movePrevXY = key1XY;
+	key1.moveDestXY = key2XY;
+
+	key2.isMoving = true;
+	key2.movePrevXY = key2XY;
+	key2.moveDestXY = key1XY;
+	
+	key1.isSelected = false;
 }

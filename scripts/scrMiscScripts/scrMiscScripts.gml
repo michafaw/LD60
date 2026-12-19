@@ -47,6 +47,19 @@ function scrMonkeyNextDestCellXY(currCellXY){
 	return [currCellXY[0] + directionSign, currCellXY[1] + 1];
 }
 
+function scrTypewriterKeySwapLerpXY(startXY, endXY, amount){
+	live_auto_call;
+	
+	var jumpHeight = 30;
+	
+	var groundComponentX = lerp(startXY[0], endXY[0], amount);
+	var groundComponentY = lerp(startXY[1], endXY[1], amount);
+	
+	var airComponentX = 0;
+	var airComponentY = sin(amount*pi) * -jumpHeight;
+	
+	return [groundComponentX + airComponentX, groundComponentY + airComponentY];
+}
 
 
 function Vec2Add(vecA, vecB) {

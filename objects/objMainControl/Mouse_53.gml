@@ -7,6 +7,7 @@ var selectCellXY = scrCellPositionXYForXY(selectXY);
 
 debug_text = "left mouse CellXY: " + string(selectCellXY[0]) + "," + string(selectCellXY[1]);
 
+
 if (selectCellXY[0] != -1 && selectCellXY[1] != -1) {
 	
 	var cell = scrCellForCellPositionXY(selectCellXY);
@@ -22,21 +23,8 @@ if (selectCellXY[0] != -1 && selectCellXY[1] != -1) {
 		selectedCell = noone;
 		cell.isSelected = false;
 	} else {
-		// Swap each cell's internal cellXY
-		var tempXY = [cell.x, cell.y];
-		var tempCellXY = cell.cellXY;
+		scrSwapTypewriterKeyInstances(selectedCell, cell);
 		
-		// Cell locations
-		cell.cellXY = selectedCell.cellXY;
-		selectedCell.cellXY = tempCellXY;
-		
-		// On screen locations
-		cell.x = selectedCell.x;
-		cell.y = selectedCell.y;
-		selectedCell.x = tempXY[0];
-		selectedCell.y = tempXY[1];
-		
-		selectedCell.isSelected = false;
 		selectedCell = noone;
 	}
 }
