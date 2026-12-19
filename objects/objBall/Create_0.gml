@@ -6,6 +6,8 @@ travelTimeMax = 0.6*fps;
 
 moveMultiplier = 1.0;
 
+letterBuffer = "";
+
 
 // Set on init
 prevXY = [400, 256];

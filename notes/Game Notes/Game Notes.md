@@ -5,8 +5,8 @@ Immediate TODO
 o Turn debug info on/off via key
 o Swap keys via swiping or two clicks
 o Monkey next position is based on actual cell positions and not hard coded pixel positions
-- Monkeys register a key when they hit it
-- Show monkey text over each monkey for now, clear on repeat
+o Monkeys register a key when they hit it
+o Show monkey text over each monkey for now, clear on repeat
 
 
 

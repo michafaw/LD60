@@ -75,3 +75,4 @@ if (show_debug_debug_text) {
 	draw_set_color(c_white);
 	draw_text(baseX, baseY, "Debug:\n" + debug_text);
 }
+
