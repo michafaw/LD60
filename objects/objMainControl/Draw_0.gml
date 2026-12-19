@@ -2,7 +2,7 @@
 
 
 
-if (show_debug_cell_info) {
+if (global.show_debug_cell_info) {
 	draw_set_halign(fa_center);
 	draw_set_valign(fa_middle);
 	draw_set_color(c_aqua);
@@ -29,7 +29,7 @@ if (show_debug_cell_info) {
 
 
 // Debug print of mouse position
-if (show_debug_mouse_info) {
+if (global.show_debug_mouse_info) {
 	var mouseXY = [mouse_x, mouse_y];
 	
 	var baseX = 100;
@@ -66,12 +66,12 @@ if (show_debug_mouse_info) {
 
 
 // Debug print of debug_text
-if (show_debug_debug_text) {
+if (global.show_debug_debug_text) {
 	var baseX = 700;
 	var baseY = 15;
 
 	draw_set_halign(fa_right);
-	draw_set_valign(fa_middle);
+	draw_set_valign(fa_top);
 	draw_set_color(c_white);
 	draw_text(baseX, baseY, "Debug:\n" + debug_text);
 }

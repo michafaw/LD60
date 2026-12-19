@@ -14,18 +14,21 @@ if (travelTimeSoFar > travelTimeMax) {
 if (reachedDestination) {
 	isInitialJump = false;
 	
-	currCell = scrCellForCellPositionXY(destCellXY);
-	letterBuffer = letterBuffer + currCell.letter;
-	
-	prevXY = destXY;
-	
-	destCellXY = scrMonkeyNextDestCellXY(destCellXY);
-	destXY = scrXYForCellPositionXY(destCellXY);
-	
 	// Quick hack to reset letters
 	if (destCellXY[0] == 0 && destCellXY[1] == 0) {
 		letterBuffer = "";	
 	}
+	
+	currCell = scrCellForCellPositionXY(destCellXY);
+	letterBuffer = letterBuffer + currCell.letter;
+	
+	prevXY = destXY;
+	prevCellXY = destCellXY;
+	
+	destCellXY = scrMonkeyNextDestCellXY(destCellXY);
+	destXY = scrXYForCellPositionXY(destCellXY);
+	
+	
 }
 
 lerpPercent = travelTimeSoFar/travelTimeMax;

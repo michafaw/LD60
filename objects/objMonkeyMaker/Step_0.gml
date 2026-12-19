@@ -22,6 +22,7 @@ if (shouldSpawnMonkey) {
 	var newMonkey = instance_create_layer(x + monkeyOffset, y, monkeyInitialLayerName, objBall);
 	newMonkey.prevXY = [newMonkey.x, newMonkey.y];
 	newMonkey.destXY = global.topKeyPositionXY;
+	// newMonkey.prevCellXY defaults to [-1,-1] (unknown/unset)
 	newMonkey.destCellXY = [0,0];
 	
 	numMonkeys++;

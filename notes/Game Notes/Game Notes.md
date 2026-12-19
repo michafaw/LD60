@@ -8,6 +8,11 @@ o Monkey next position is based on actual cell positions and not hard coded pixe
 o Monkeys register a key when they hit it
 o Show monkey text over each monkey for now, clear on repeat
 
+- Move cell debug to a key (or remove)
+- Animate keys swapping so it's more obvious
+- Show karaoke sentence as monkeys fill it out
+
+
 
 
 Current Micha TODO List
@@ -15,8 +20,11 @@ Current Micha TODO List
 o Create function to create a key instance for a cellXY
 - (Partially done) Create a function to look through all cellXYs (and create each key instance)
 o Create different letters on each key
-- Keep a buffer of each monkey's word progression
+o Keep a buffer of each monkey's word progression
 - Create a visualizer for monkeys going through a sentence/word, like a karaoke bouncing ball (as a monkey)
+	- Only if/when they match
+	- Do non-top-starting matches count?
+	- How do bigger words get created? Do letters loop around, but maybe only as they keep matching?
 - Animate keys changing position
 	
 - Allow player to swap keys via match-3 swiping

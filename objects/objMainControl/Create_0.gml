@@ -24,9 +24,4 @@ global.cellRowOffsetXY = [-64, 0];
 selectedCell = noone;
 
 
-
-show_debug_cell_info = true;
-show_debug_mouse_info = true;
-show_debug_debug_text = true;
-
 debug_text = "";
